@@ -1,0 +1,47 @@
+﻿@using System.Text.Json
+
+@{
+    var nodesJson = JsonSerializer.Serialize(ViewBag.Nodes);
+    var vehiclesJson = JsonSerializer.Serialize(ViewBag.Vehicles);
+}
+
+<div class="container">
+
+    <div class="left-panel">
+        <h2>VRPTW Input</h2>
+
+        <input type="number" id="x" placeholder="X" />
+
+        <input type="number" id="y" placeholder="Y" />
+
+        <input type="number" id="demand" placeholder="Demand" />
+
+        <input type="number" id="capacity" placeholder="Vehicle Capacity" value="40" />
+
+        <input type="number" id="vehicleCount" placeholder="Vehicle Count" value="2" />
+
+  
+
+        <label>
+            <input type="checkbox" id="pickup" />
+            Pickup
+        </label>
+
+        <button type="button" id="addBtn">
+            Add Node
+        </button>
+
+        <button type="button" id="solveBtn">
+            Solve
+        </button>
+
+    </div>
+
+    <div class="right-panel">
+        <canvas id="mapCanvas" width="900" height="600"></canvas>
+    </div>
+
+</div>
+
+
+<script src="~/js/app.js"></script>
